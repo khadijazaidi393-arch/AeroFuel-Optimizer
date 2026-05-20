@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroFuel Optimizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="loader">
+    <div class="loader-text">INITIALIZING<span>_</span></div>
+  </div>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <nav id="navbar">
+    <a href="#" class="nav-logo">AERO<span>FUEL</span></a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#environment">Sustainability</a>
+      <a href="#weather">Weather</a>
+      <a href="#multileg">Tactical</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#model">Model</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#calculator" class="nav-badge">Run Analysis</a>
+      <button class="nav-logout" onclick="logout()" title="Sign out">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="shapes-layer">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
+      <div class="shape shape-5"></div>
+    </div>
+    <div style="position:relative; z-index:1;">
+      <div class="hero-eyebrow reveal">Aircraft Fuel Efficiency System · FAST-NUCES Islamabad</div>
+      <h1 class="hero-h1 reveal">AERO<br><span class="accent">FUEL</span><br>OPTIMIZER</h1>
+      <p class="hero-sub reveal">Data-driven fuel consumption analysis for aviation operations. Real-time optimization
+        recommendations, efficiency scoring, and cost modeling — built for operators who care about the final 5%.</p>
+      <div class="hero-bottom reveal">
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-val">25–35%</div>
+            <div class="hero-stat-label">Of airline costs is fuel</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">9</div>
+            <div class="hero-stat-label">Optimization modules</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">3</div>
+            <div class="hero-stat-label">Iterations planned</div>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#calculator" class="btn-primary">Calculate Now</a>
+          <a href="#dashboard" class="btn-ghost">View Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="features">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">01</span> — System Modules</div>
+      <div class="section-h2 reveal">CORE<br>FEATURES</div>
+      <div class="features-grid reveal">
+        <div class="feature-card">
+          <div class="feature-num">MODULE 01</div>
+          <div class="feature-title">Fuel Burn & Efficiency Engine</div>
+          <div class="feature-desc">Complete fuel consumption analysis with dynamic mathematical models, real-time efficiency scoring (0–100), factor penalty breakdowns, and per-100km metrics across all aircraft types.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">MODULE 02</div>
+          <div class="feature-title">Sustainability & SAF Blender</div>
+          <div class="feature-desc">CO₂ emission tracking with per-passenger breakdown, carbon equivalents, and an interactive SAF blend slider that shows real-time environmental and cost impact of sustainable fuel mixing.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">MODULE 03</div>
+          <div class="feature-title">Contrail Prevention</div>
+          <div class="feature-desc">Analyzes altitude and temperature conditions to assess contrail formation risk and recommends safe altitude windows to minimize persistent contrail formation.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">MODULE 04</div>
+          <div class="feature-title">Weather Go / No-Go</div>
+          <div class="feature-desc">Pre-flight weather assessment with density altitude calculation, fuel impact estimates, and automated GO / CAUTION / NO-GO decisions via live weather API.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">MODULE 05</div>
+          <div class="feature-title">In-Flight Diversion Planner</div>
+          <div class="feature-desc">Mid-flight emergency tool that finds ranked alternate airports, checks fuel viability against each one, and provides step-by-step diversion recommendations with fuel state analysis.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">MODULE 06</div>
+          <div class="feature-title">Multi-Leg & Tankering</div>
+          <div class="feature-desc">Builds multi-stop itineraries and determines whether it's cheaper to tanker fuel from a cheap origin or refuel at each destination, with per-leg cost breakdowns.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">MODULE 07</div>
+          <div class="feature-title">Step-Climb Optimizer</div>
+          <div class="feature-desc">Generates optimal step-climb profiles as aircraft burns fuel and gets lighter, with per-segment fuel savings, cost analysis, and visual climb timeline.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">MODULE 08</div>
+          <div class="feature-title">Alternate Reserve Calculator</div>
+          <div class="feature-desc">Computes minimum legal block fuel per FAA or EASA regulations including alternate, final reserve, and contingency reserves with full cost estimation.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">MODULE 09</div>
+          <div class="feature-title">Analytics Dashboard</div>
+          <div class="feature-desc">Live charts showing fuel burn trends, efficiency by aircraft type, fuel-vs-distance scatter plots, and aggregate score factor analysis from all calculation history.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="how">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">02</span> — Process</div>
+      <div class="section-h2 reveal">HOW IT<br>WORKS</div>
+      <div class="steps-grid">
+        <div class="reveal">
+          <div class="step-num">01</div>
+          <div class="step-title">Input Flight Parameters</div>
+          <div class="step-desc">Select aircraft type and configure route distance, payload weight, cruise altitude,
+            airspeed, headwind, and fuel price using intuitive sliders.</div>
+        </div>
+        <div class="reveal rd2">
+          <div class="step-num">02</div>
+          <div class="step-title">Run the Model</div>
+          <div class="step-desc">The mathematical model applies WeightFactor, WindFactor, and AltitudeFactor
+            simultaneously to compute total fuel burn and a 0–100 efficiency score.</div>
+        </div>
+        <div class="reveal rd4">
+          <div class="step-num">03</div>
+          <div class="step-title">Get Recommendations</div>
+          <div class="step-desc">Receive specific optimization suggestions — ideal altitude, financial cost in USD, and
+            a written assessment of what is driving excess fuel burn.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="calculator">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">03</span> — Fuel Analysis Engine</div>
+      <div class="section-h2 reveal">FUEL<br>CALCULATOR</div>
+      <div class="calc-layout">
+        <div class="calc-form reveal">
+          <div class="form-group">
+            <div class="form-label">Aircraft Type <span id="lbl-aircraft">—</span></div>
+            <select class="form-select" id="aircraft" onchange="syncAircraftGlobal(this.value)">
+              <option value="A320">Airbus A320</option>
+              <option value="B737">Boeing 737-800</option>
+              <option value="B777">Boeing 777-300ER</option>
+              <option value="ATR72">ATR 72-600</option>
+              <option value="C172">Cessna 172 (Training)</option>
+              <option value="C130">Lockheed C-130 Hercules</option>
+              <option value="B2">Northrop B-2 Spirit</option>
+              <option value="F16">General Dynamics F-16</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Route <span id="lbl-route" style="color:var(--muted);font-size:11px;font-family:var(--font-mono);">type city or IATA code</span></div>
+            <div style="display:grid;grid-template-columns:1fr 28px 1fr;gap:8px;align-items:center;">
+              <div style="position:relative;">
+                <input type="text" id="calc-dep" placeholder="Departure" autocomplete="off"
+                  style="width:100%;background:var(--black3);border:0.5px solid var(--border);color:var(--white);font-family:var(--font-mono);font-size:13px;padding:10px 14px;border-radius:2px;outline:none;transition:border-color 0.2s;"
+                  onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+              </div>
+              <div style="text-align:center;color:var(--very-muted);font-size:14px;">→</div>
+              <div style="position:relative;">
+                <input type="text" id="calc-dest" placeholder="Destination" autocomplete="off"
+                  style="width:100%;background:var(--black3);border:0.5px solid var(--border);color:var(--white);font-family:var(--font-mono);font-size:13px;padding:10px 14px;border-radius:2px;outline:none;transition:border-color 0.2s;"
+                  onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+              </div>
+            </div>
+            <div style="margin-top:6px;font-size:10px;color:var(--very-muted);font-family:var(--font-mono)" id="lbl-route-dist"></div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Flight Distance (km) <span id="lbl-dist">2,000 km</span></div>
+            <div class="range-wrap">
+              <input type="range" id="distance" min="100" max="10000" value="2000" step="50"
+                oninput="updateLabel('lbl-dist', this.value, ' km')">
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:5px;">
+              <span style="font-size:9px;color:var(--very-muted);font-family:var(--font-mono)" id="hint-dist-min">100 km</span>
+              <span style="font-size:9px;color:var(--very-muted);font-family:var(--font-mono)" id="hint-dist-max">10,000 km</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Actual Weight (kg) <span id="lbl-weight">73,500 kg</span></div>
+            <div class="range-wrap">
+              <input type="range" id="payload" min="42000" max="78000" value="73500" step="500"
+                oninput="updateLabel('lbl-weight', this.value, ' kg')">
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:5px;">
+              <span style="font-size:9px;color:var(--very-muted);font-family:var(--font-mono)" id="hint-weight-min">42,000 kg</span>
+              <span style="font-size:9px;color:var(--very-muted);font-family:var(--font-mono)" id="hint-weight-max">78,000 kg</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Cruise Altitude (ft) <span id="lbl-alt">35,000 ft</span></div>
+            <div class="range-wrap">
+              <input type="range" id="altitude" min="28000" max="39000" value="35000" step="1000"
+                oninput="updateLabel('lbl-alt', this.value, ' ft')">
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:5px;">
+              <span style="font-size:9px;color:var(--very-muted);font-family:var(--font-mono)" id="hint-alt-min">28,000 ft</span>
+              <span style="font-size:9px;color:var(--very-muted);font-family:var(--font-mono)" id="hint-alt-max">39,000 ft</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Cruise Speed (km/h) <span id="lbl-speed">840 km/h</span></div>
+            <div class="range-wrap">
+              <input type="range" id="speed" min="780" max="900" value="840" step="5"
+                oninput="updateLabel('lbl-speed', this.value, ' km/h')">
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:5px;">
+              <span style="font-size:9px;color:var(--very-muted);font-family:var(--font-mono)" id="hint-speed-min">780 km/h</span>
+              <span style="font-size:9px;color:var(--very-muted);font-family:var(--font-mono)" id="hint-speed-max">900 km/h</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Headwind Speed (km/h) <span id="lbl-wind">0 km/h</span></div>
+            <div class="range-wrap">
+              <input type="range" id="wind" min="-150" max="150" value="0" step="5" oninput="updateWindLabel()">
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Fuel Price (USD/liter) <span id="lbl-price">0.70 USD</span></div>
+            <div class="range-wrap">
+              <input type="range" id="price" min="0.3" max="2.0" value="0.70" step="0.01"
+                oninput="updateLabel('lbl-price', parseFloat(this.value).toFixed(2), ' USD')">
+            </div>
+          </div>
+          <button class="calc-btn" onclick="calculate()">CALCULATE FUEL BURN →</button>
+        </div>
+
+        <div id="results-container">
+          <div class="placeholder-state" id="placeholder">
+            <div class="placeholder-icon">✈</div>
+            <div class="placeholder-text">Configure flight parameters and hit calculate to see fuel analysis results
+            </div>
+          </div>
+          <div id="results" style="display:none; flex-direction:column; gap:16px;">
+            <div class="result-card highlight">
+              <div class="result-card-label">Total Fuel Burn</div>
+              <div class="result-card-val accent" id="r-fuel">—</div>
+              <div class="result-card-unit">liters</div>
+            </div>
+            <div class="result-grid">
+              <div class="result-mini">
+                <div class="result-mini-label">Fuel per 100km</div>
+                <div class="result-mini-val" id="r-per100">—</div>
+              </div>
+              <div class="result-mini">
+                <div class="result-mini-label">Flight Cost (USD)</div>
+                <div class="result-mini-val" id="r-cost">—</div>
+              </div>
+              <div class="result-mini">
+                <div class="result-mini-label">Weight Factor</div>
+                <div class="result-mini-val" id="r-wf">—</div>
+              </div>
+              <div class="result-mini">
+                <div class="result-mini-label">Wind Factor</div>
+                <div class="result-mini-val" id="r-wind">—</div>
+              </div>
+              <div class="result-mini">
+                <div class="result-mini-label">Optimal Altitude</div>
+                <div class="result-mini-val" id="r-optalt">—</div>
+              </div>
+              <div class="result-mini">
+                <div class="result-mini-label">Alt. Penalty</div>
+                <div class="result-mini-val" id="r-altpen">—</div>
+              </div>
+            </div>
+            <div class="result-card">
+              <div class="result-card-label">Efficiency Score</div>
+              <div class="result-card-val" id="r-score">—</div>
+              <div class="efficiency-bar-wrap">
+                <div class="efficiency-bar-bg">
+                  <div class="efficiency-bar-fill" id="r-bar"></div>
+                </div>
+              </div>
+              <div id="r-badge"></div>
+              <div class="factor-breakdown" id="r-factors" style="margin-top:14px;">
+                <div style="font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--very-muted);margin-bottom:4px;">Score Penalty Breakdown</div>
+                <div class="factor-row">
+                  <div class="factor-label">Wind</div>
+                  <div class="factor-bar-bg"><div class="factor-bar-fill" id="fb-wind" style="background:var(--accent);width:0%"></div></div>
+                  <div class="factor-val" id="fv-wind">—</div>
+                </div>
+                <div class="factor-row">
+                  <div class="factor-label">Weight</div>
+                  <div class="factor-bar-bg"><div class="factor-bar-fill" id="fb-weight" style="background:var(--danger);width:0%"></div></div>
+                  <div class="factor-val" id="fv-weight">—</div>
+                </div>
+                <div class="factor-row">
+                  <div class="factor-label">Altitude</div>
+                  <div class="factor-bar-bg"><div class="factor-bar-fill" id="fb-alt" style="background:#36d4ff;width:0%"></div></div>
+                  <div class="factor-val" id="fv-alt">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="result-card">
+              <div class="result-card-label">Optimization Recommendation</div>
+              <div style="font-size:13px; color:var(--muted); line-height:1.7; margin-top:4px;" id="r-rec">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="environment">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">04</span> — Environmental Impact</div>
+      <div class="section-h2 reveal">SUSTAINABILITY<br>& EMISSIONS</div>
+
+      <div class="env-card reveal">
+        <div class="env-card-title">CO₂ Emission Tracker</div>
+        <div class="env-card-desc">Carbon footprint of your flight based on fuel consumption</div>
+        <div class="emissions-display">
+          <div class="emissions-main">
+            <div class="emissions-value" id="co2-total">—</div>
+            <div class="emissions-label">kg CO₂</div>
+            <div class="emissions-note" id="co2-note">Run calculator to see emissions</div>
+          </div>
+          <div class="emissions-breakdown">
+            <div class="emissions-item">
+              <div class="emissions-item-label">Fuel Burn</div>
+              <div class="emissions-item-val" id="co2-fuel">—</div>
+            </div>
+            <div class="emissions-item">
+              <div class="emissions-item-label">Multiplier</div>
+              <div class="emissions-item-val">3.16 kg/kg</div>
+            </div>
+            <div class="emissions-item">
+              <div class="emissions-item-label">Per Passenger</div>
+              <div class="emissions-item-val" id="co2-perpass">—</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px; padding:16px; background:rgba(232,240,50,0.06); border-radius:4px; border-left:3px solid var(--accent);">
+          <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">CARBON EQUIVALENT</div>
+          <div style="font-size:13px; color:var(--white);" id="co2-equivalent">—</div>
+        </div>
+      </div>
+
+      <div class="env-card reveal">
+        <div class="env-card-title">Sustainable Aviation Fuel (SAF) Blender</div>
+        <div class="env-card-desc">Mix traditional Jet-A with SAF and see environmental & cost impact</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:20px;">
+          <div>
+            <div style="margin-bottom:20px;">
+              <label style="display:block; font-size:11px; color:var(--muted); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.1em;">SAF Blend Percentage</label>
+              <div class="saf-slider-container">
+                <input type="range" id="saf-blend" min="0" max="100" value="0" class="saf-slider">
+                <div class="saf-blend-labels">
+                  <span style="font-size:10px; color:var(--very-muted);">0% SAF</span>
+                  <span style="font-size:10px; color:var(--very-muted);" id="saf-percent">0%</span>
+                  <span style="font-size:10px; color:var(--very-muted);">100% SAF</span>
+                </div>
+              </div>
+            </div>
+            <div class="saf-option-card">
+              <div style="font-size:12px; font-weight:600; color:var(--white); margin-bottom:8px;">Jet-A (Traditional)</div>
+              <div style="font-size:11px; color:var(--muted);">Lower cost, baseline emissions</div>
+              <div style="margin-top:12px; font-family:var(--font-mono); font-size:12px; color:var(--accent);" id="saf-jetA-cost">$0</div>
+            </div>
+            <div class="saf-option-card" style="margin-top:12px;">
+              <div style="font-size:12px; font-weight:600; color:var(--success); margin-bottom:8px;">SAF (Sustainable)</div>
+              <div style="font-size:11px; color:var(--muted);">Higher cost, lower emissions (~80% reduction)</div>
+              <div style="margin-top:12px; font-family:var(--font-mono); font-size:12px; color:var(--success);" id="saf-saf-cost">$0</div>
+            </div>
+          </div>
+          <div>
+            <div style="background:var(--black); border:0.5px solid var(--border); border-radius:4px; padding:20px;">
+              <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:16px;">Blend Impact Analysis</div>
+              <div class="saf-impact-row">
+                <div>
+                  <div style="font-size:10px; color:var(--very-muted); margin-bottom:4px;">Final Cost</div>
+                  <div style="font-size:18px; font-weight:600; color:var(--white);" id="saf-final-cost">$0</div>
+                </div>
+                <div>
+                  <div style="font-size:10px; color:var(--very-muted); margin-bottom:4px;">Cost Increase</div>
+                  <div style="font-size:16px; font-weight:600; color:var(--danger);" id="saf-cost-increase">+0%</div>
+                </div>
+              </div>
+              <div style="border-top:0.5px solid var(--border); margin:16px 0;"></div>
+              <div class="saf-impact-row">
+                <div>
+                  <div style="font-size:10px; color:var(--very-muted); margin-bottom:4px;">Baseline CO₂</div>
+                  <div style="font-size:16px; font-weight:600; color:var(--muted);" id="saf-baseline-co2">— kg</div>
+                </div>
+                <div>
+                  <div style="font-size:10px; color:var(--very-muted); margin-bottom:4px;">With SAF Blend</div>
+                  <div style="font-size:16px; font-weight:600; color:var(--success);" id="saf-blended-co2">— kg</div>
+                </div>
+              </div>
+              <div style="border-top:0.5px solid var(--border); margin:16px 0;"></div>
+              <div>
+                <div style="font-size:10px; color:var(--very-muted); margin-bottom:8px;">CO₂ Reduction</div>
+                <div style="font-size:20px; font-weight:600; color:var(--success);" id="saf-co2-reduction">0%</div>
+                <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="saf-co2-saved">— kg saved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="env-card reveal">
+        <div class="env-card-title">Contrail Prevention Guidance</div>
+        <div class="env-card-desc">Recommended altitudes to minimize persistent contrail formation</div>
+        <div style="margin-top:20px;">
+          <div class="contrail-input-section">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
+              <div>
+                <label style="display:block; font-size:11px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.1em;">Cruise Altitude (ft)</label>
+                <input type="number" id="contrail-alt" value="35000" min="15000" max="45000" step="1000" class="form-select" style="width:100%;">
+              </div>
+              <div>
+                <label style="display:block; font-size:11px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.1em;">Outside Air Temp (°C)</label>
+                <input type="number" id="contrail-temp" value="-56" min="-70" max="-30" step="1" class="form-select" style="width:100%;">
+              </div>
+            </div>
+            <button class="tac-run-btn" onclick="checkContrailRisk()">ANALYZE CONTRAIL RISK →</button>
+          </div>
+          <div class="contrail-results" id="contrail-results" style="display:none; margin-top:24px;">
+            <div class="contrail-risk-card" id="contrail-risk-card"></div>
+            <div style="margin-top:20px;">
+              <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Recommended Altitude Windows</div>
+              <div id="contrail-recommendations" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;"></div>
+            </div>
+            <div style="margin-top:20px; padding:16px; background:var(--black); border:0.5px solid var(--border); border-radius:4px;">
+              <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">HOW CONTRAILS FORM</div>
+              <div style="font-size:12px; color:var(--white); line-height:1.8;">
+                Persistent contrails form when hot, humid engine exhaust meets cold, humid air at altitude. This typically occurs when:
+                <br>• Altitude: 26,000–42,000 ft
+                <br>• Temperature: Below −38°C (−36°F)
+                <br>• Humidity: Relative humidity > 100% (ice supersaturated)
+                <br><strong style="color:var(--accent);">Flying at lower altitudes (15,000–25,000 ft) or higher (43,000+ ft) can significantly reduce contrail formation.</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="weather">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">05</span> — Safety & Conditions</div>
+      <div class="section-h2 reveal">WEATHER IMPACT &<br>GO/NO-GO ANALYZER</div>
+
+      <div class="weather-card reveal">
+        <!--<div class="db-ready-badge">⬡ DB-READY — connects to your airport weather database</div>-->
+        <div class="weather-card-title">Pre-Flight Go / No-Go Decision</div>
+        <div class="weather-card-desc">Enter your destination airport to assess conditions. When your backend is live, this will pull live METAR/ATIS data, visibility, crosswind components, and runway state directly from your database instead of the wttr.in fallback.</div>
+        <div class="weather-input-group">
+          <input type="text" id="weather-dest" placeholder="Enter destination airport code (e.g., DXB, ISB, LHR)" autocomplete="off" />
+          <button onclick="fetchWeatherData()">Analyze</button>
+        </div>
+        <div id="weather-results" class="weather-results">
+          <div id="weather-status" class="weather-status go">
+            <div class="weather-status-value" id="gonogo-verdict">GO</div>
+            <div class="weather-status-label">Flight Decision</div>
+            <div class="weather-status-desc" id="weather-decision">Select destination to check</div>
+          </div>
+          <div class="weather-data">
+            <div class="weather-item">
+              <div class="weather-item-label">Temperature</div>
+              <div class="weather-item-value" id="weather-temp">—</div>
+              <div class="weather-item-note" id="weather-temp-note">Current conditions</div>
+            </div>
+            <div class="weather-item">
+              <div class="weather-item-label">Density Altitude</div>
+              <div class="weather-item-value" id="weather-da">—</div>
+              <div class="weather-item-note" id="weather-da-note">Effective elevation</div>
+            </div>
+            <div class="weather-item">
+              <div class="weather-item-label">Fuel Impact</div>
+              <div class="weather-item-value" id="weather-fuel-impact">—</div>
+              <div class="weather-item-note" id="weather-fuel-note">Burn increase estimate</div>
+            </div>
+            <div class="weather-item">
+              <div class="weather-item-label">Humidity</div>
+              <div class="weather-item-value" id="weather-humid">—</div>
+              <div class="weather-item-note">Relative humidity</div>
+            </div>
+            <div id="weather-warning" class="weather-warning">
+              <strong>⚠ HIGH DENSITY ALTITUDE:</strong> Temperature above 35°C detected. Engine performance reduced. Increase takeoff distance and fuel requirements.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="diversion-card reveal">
+        <div class="db-ready-badge">⬡ DB-READY — alternate airport data from your database</div>
+        <div class="diversion-card-title">⚠ In-Flight Diversion Planner</div>
+        <div class="diversion-card-desc">Mid-flight weather deterioration at your destination? Enter your current position, destination, aircraft, and remaining fuel. The system finds the nearest viable alternates, checks your fuel state against each one, and gives you a ranked diversion recommendation. When your DB is connected, alternate weather conditions and runway data will populate automatically.</div>
+        <div class="diversion-inputs">
+          <div class="diversion-field">
+            <label>Current Position (Airport / Fix)</label>
+            <input type="text" id="div-position" placeholder="e.g., ISB, DXB, midpoint..." autocomplete="off">
+          </div>
+          <div class="diversion-field">
+            <label>Original Destination</label>
+            <input type="text" id="div-destination" placeholder="e.g., LHR, KHI, DEL..." autocomplete="off">
+          </div>
+          <div class="diversion-field">
+            <label>Aircraft Type</label>
+            <select id="div-aircraft">
+              <option value="A320">Airbus A320</option>
+              <option value="B737">Boeing 737-800</option>
+              <option value="B777">Boeing 777-300ER</option>
+              <option value="ATR72">ATR 72-600</option>
+              <option value="C172">Cessna 172</option>
+              <option value="C130">Lockheed C-130 Hercules</option>
+              <option value="B2">Northrop B-2 Spirit</option>
+              <option value="F16">General Dynamics F-16</option>
+            </select>
+          </div>
+          <button class="diversion-btn" onclick="runDiversionAnalysis()">FIND ALTERNATES →</button>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+          <div class="diversion-field">
+            <label>Remaining Fuel (Liters)</label>
+            <input type="number" id="div-fuel-remaining" placeholder="e.g., 8500" min="0" max="200000">
+          </div>
+          <div class="diversion-field">
+            <label>Deterioration Trigger</label>
+            <select id="div-trigger">
+              <option value="weather">Destination Weather Below Minima</option>
+              <option value="storm">Severe Thunderstorm / CB Activity</option>
+              <option value="fog">Fog / Low Visibility (RVR &lt; 550m)</option>
+              <option value="crosswind">Crosswind Exceeds Limit</option>
+              <option value="runway">Runway Closed / NOTAM</option>
+              <option value="mechanical">Aircraft Technical Issue</option>
+            </select>
+          </div>
+        </div>
+        <div id="diversion-results" class="diversion-results">
+          <div id="diversion-alert" class="diversion-alert">
+            <div class="diversion-alert-icon">🔴</div>
+            <div class="diversion-alert-text">
+              <strong id="div-alert-title">DIVERSION RECOMMENDED</strong><br>
+              <span id="div-alert-body"></span>
+            </div>
+          </div>
+          <div style="font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;">Ranked Alternate Airports</div>
+          <div class="diversion-airports-grid" id="div-airports-grid"></div>
+          <div class="diversion-fuel-check" id="div-fuel-check">
+            <div class="div-fuel-title">Fuel State Analysis — Selected Alternate</div>
+            <div id="div-fuel-rows"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="multileg">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">06</span> — Tactical Planning</div>
+      <div class="section-h2 reveal">MULTI-LEG &<br>TANKERING</div>
+      <div class="reveal" style="margin-bottom:28px;">
+        <p style="font-size:13px;color:var(--muted);max-width:680px;">
+          Build a multi-stop itinerary and see whether it's cheaper to tanker extra fuel from a cheap origin rather than refueling at an expensive destination.
+        </p>
+      </div>
+      <div class="leg-header">
+        <span>#</span>
+        <span>From</span>
+        <span>To</span>
+        <span>Dist (km)</span>
+        <span>Fuel Price (USD/L)</span>
+        <span>Weight (kg)</span>
+        <span></span>
+      </div>
+      <div class="leg-list" id="leg-list"></div>
+      <button class="add-leg-btn" onclick="addLeg()">+ Add Leg</button>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:24px;">
+        <div class="sc-field" style="flex:1;min-width:160px;">
+          <label>Aircraft Type</label>
+          <select id="ml-aircraft" class="form-select" style="font-size:13px;padding:10px 14px;" onchange="syncAircraftGlobal(this.value)">
+            <option value="A320">Airbus A320</option>
+            <option value="B737">Boeing 737-800</option>
+            <option value="B777">Boeing 777-300ER</option>
+            <option value="ATR72">ATR 72-600</option>
+            <option value="C172">Cessna 172</option>
+            <option value="C130">Lockheed C-130 Hercules</option>
+              <option value="B2">Northrop B-2 Spirit</option>
+              <option value="F16">General Dynamics F-16</option>
+          </select>
+        </div>
+        <div class="sc-field" style="flex:1;min-width:160px;">
+          <label>Cruise Speed (km/h)</label>
+          <input type="number" id="ml-speed" value="870" min="150" max="1000" class="leg-input" style="width:100%;">
+        </div>
+        <div class="sc-field" style="flex:1;min-width:160px;">
+          <label>Cruise Altitude (ft)</label>
+          <input type="number" id="ml-altitude" value="35000" min="8000" max="45000" class="leg-input" style="width:100%;">
+        </div>
+        <div style="padding-top:22px;">
+          <button class="tac-run-btn" onclick="runMultiLeg()">ANALYZE ROUTE →</button>
+        </div>
+      </div>
+      <div class="tac-results" id="ml-results">
+        <div class="tac-result-title" style="margin-top:32px;">Leg-by-Leg Breakdown</div>
+        <table class="leg-breakdown-table" id="ml-table">
+          <thead>
+            <tr>
+              <th>Leg</th>
+              <th>Distance</th>
+              <th>Fuel Burn (L)</th>
+              <th>Fuel Cost</th>
+              <th>Local Price</th>
+              <th>Tankering Cost</th>
+            </tr>
+          </thead>
+          <tbody id="ml-tbody"></tbody>
+        </table>
+        <div class="tankering-verdict" id="ml-verdict">
+          <div class="verdict-icon" id="ml-verdict-icon"></div>
+          <div>
+            <div class="verdict-label" id="ml-verdict-label"></div>
+            <div class="verdict-sub" id="ml-verdict-sub"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="stepclimb">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">07</span> — Tactical Planning</div>
+      <div class="section-h2 reveal">STEP-CLIMB<br>OPTIMIZER</div>
+      <div class="reveal" style="margin-bottom:28px;">
+        <p style="font-size:13px;color:var(--muted);max-width:680px;">
+          As an aircraft burns fuel it gets lighter, allowing it to climb higher for better efficiency. This tool calculates the optimal step-climb profile for your flight.
+        </p>
+      </div>
+      <div class="step-climb-inputs reveal">
+        <div class="sc-field">
+          <label>Aircraft Type</label>
+          <select id="sc-aircraft" onchange="syncAircraftGlobal(this.value)">
+            <option value="A320">Airbus A320</option>
+            <option value="B737">Boeing 737-800</option>
+            <option value="B777">Boeing 777-300ER</option>
+            <option value="ATR72">ATR 72-600</option>
+            <option value="C172">Cessna 172</option>
+            <option value="C130">Lockheed C-130 Hercules</option>
+              <option value="B2">Northrop B-2 Spirit</option>
+              <option value="F16">General Dynamics F-16</option>
+          </select>
+        </div>
+        <div class="sc-field">
+          <label>Route Distance (km)</label>
+          <input type="number" id="sc-dist" value="3000" min="500" max="15000">
+        </div>
+        <div class="sc-field">
+          <label>Fuel Price (USD/L)</label>
+          <input type="number" id="sc-price" value="0.70" min="0.3" max="2.0" step="0.01">
+        </div>
+      </div>
+      <button class="tac-run-btn reveal" onclick="runStepClimb()" style="margin-top:16px;">GENERATE CLIMB PROFILE →</button>
+      <div class="tac-results" id="sc-results">
+        <div class="tac-result-title" style="margin-top:32px;">Recommended Step-Climb Profile</div>
+        <div class="climb-timeline" id="sc-timeline"></div>
+        <div class="climb-total-card" id="sc-totals"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="altreserve">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">08</span> — Tactical Planning</div>
+      <div class="section-h2 reveal">ALTERNATE<br>RESERVE CALC</div>
+      <div class="reveal" style="margin-bottom:28px;">
+        <p style="font-size:13px;color:var(--muted);max-width:680px;">
+          Calculate minimum legal block fuel requirements per FAA or EASA rules, including alternate, final, and contingency reserves.
+        </p>
+      </div>
+      <div class="reserve-inputs reveal">
+        <div class="sc-field">
+          <label>Aircraft Type</label>
+          <select id="rv-aircraft" onchange="syncAircraftGlobal(this.value)">
+            <option value="A320">Airbus A320</option>
+            <option value="B737">Boeing 737-800</option>
+            <option value="B777">Boeing 777-300ER</option>
+            <option value="ATR72">ATR 72-600</option>
+            <option value="C172">Cessna 172</option>
+            <option value="C130">Lockheed C-130 Hercules</option>
+              <option value="B2">Northrop B-2 Spirit</option>
+              <option value="F16">General Dynamics F-16</option>
+          </select>
+        </div>
+        <div class="sc-field">
+          <label>Trip Distance (km)</label>
+          <input type="number" id="rv-dist" value="1500" min="100" max="15000">
+        </div>
+        <div class="sc-field">
+          <label>Alternate Distance (km)</label>
+          <input type="number" id="rv-alt-dist" value="150" min="0" max="1000">
+        </div>
+        <div class="sc-field">
+          <label>Regulatory Authority</label>
+          <select id="rv-authority">
+            <option value="FAA">FAA (30 min alternate)</option>
+            <option value="EASA">EASA (45 min alternate)</option>
+          </select>
+        </div>
+        <div class="sc-field">
+          <label>Aircraft Weight (kg)</label>
+          <input type="number" id="rv-weight" value="60000" min="1000" max="350000">
+        </div>
+        <div class="sc-field">
+          <label>Fuel Price (USD/L)</label>
+          <input type="number" id="rv-price" value="0.70" min="0.3" max="2.0" step="0.01">
+        </div>
+      </div>
+      <button class="tac-run-btn reveal" onclick="runReserve()" style="margin-top:16px;">CALCULATE BLOCK FUEL →</button>
+      <div class="tac-results" id="rv-results">
+        <div class="tac-result-title" style="margin-top:32px;">Reserve Fuel Breakdown</div>
+        <div class="reserve-breakdown" id="rv-breakdown"></div>
+        <div class="reserve-total-bar" id="rv-total"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="dashboard">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">09</span> — Analytics Dashboard</div>
+      <div class="section-h2 reveal">FLIGHT<br>ANALYTICS</div>
+      <!--<div class="db-ready-badge reveal">⬡ DB-READY — dashboard updates live from your run history</div>-->
+      <div class="dashboard-stats-bar reveal" id="dash-stats-bar">
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Total Runs</div>
+          <div class="dash-stat-val" id="stat-total-runs">0</div>
+          <div class="dash-stat-sub">calculations stored</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Avg Efficiency</div>
+          <div class="dash-stat-val" id="stat-avg-score">—</div>
+          <div class="dash-stat-sub">across all runs</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Total Fuel Analyzed</div>
+          <div class="dash-stat-val" id="stat-total-fuel">0</div>
+          <div class="dash-stat-sub">liters</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Best Score</div>
+          <div class="dash-stat-val" id="stat-best-score">—</div>
+          <div class="dash-stat-sub">peak efficiency</div>
+        </div>
+      </div>
+      <div id="dashboard-no-runs" class="no-runs-state reveal" style="display:none;">
+        <div class="no-runs-icon">📊</div>
+        <div>No runs recorded yet. Run a calculation above and it will appear here.</div>
+      </div>
+      <div class="charts-grid reveal" id="dashboard-charts">
+        <div class="chart-card">
+          <div class="chart-title"><strong>Fuel Burn per Run</strong> — live from calculation history</div>
+          <div class="chart-wrap"><canvas id="trendChart" height="220"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><strong>Efficiency by Aircraft</strong> — avg from your runs</div>
+          <div class="chart-wrap"><canvas id="scoreChart" height="220"></canvas></div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px;" class="reveal">
+        <div class="chart-card">
+          <div class="chart-title"><strong>Fuel vs Distance</strong> — actual run data</div>
+          <div class="chart-wrap"><canvas id="weightChart" height="220"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title"><strong>Score Factors</strong> — what's costing you points</div>
+          <div class="chart-wrap"><canvas id="altChart" height="220"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="why">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">10</span> — Why This System</div>
+      <div class="section-h2 reveal">WHAT MAKES<br>THE DIFFERENCE</div>
+      <ul class="diff-list reveal">
+        <li class="diff-item">
+          <div class="diff-num">01</div>
+          <div class="diff-text">Where others rely on static reference charts, we use <strong>dynamic mathematical
+              modeling</strong> that responds to real operational parameters including weight, wind, and altitude
+            simultaneously.</div>
+        </li>
+        <li class="diff-item">
+          <div class="diff-num">02</div>
+          <div class="diff-text"><strong>Fuel burn is linked directly to financial cost</strong> — every calculation
+            instantly converts to USD impact, making optimization decisions tangible for operations managers.</div>
+        </li>
+        <li class="diff-item">
+          <div class="diff-num">03</div>
+          <div class="diff-text">Realistic parameters with <strong>real aerodynamic penalties</strong> — actual aircraft
+            weights, real wind corrections, no simplified charts or cardboard assumptions.</div>
+        </li>
+        <li class="diff-item">
+          <div class="diff-num">04</div>
+          <div class="diff-text"><strong>Making inefficiencies visible under pressure</strong> — efficiency scoring
+            surfaces exactly what is costing fuel so corrective action happens before the next flight.</div>
+        </li>
+        <li class="diff-item" style="border-bottom:none;">
+          <div class="diff-num">05</div>
+          <div class="diff-text">The system architecture is <strong>model-first</strong> — structured for future
+            integration of regression analysis and machine learning without requiring a full rebuild.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="model">
+    <div class="section-inner">
+      <div class="eyebrow reveal"><span class="eyebrow-accent">11</span> — Mathematical Model</div>
+      <div class="section-h2 reveal">THE<br>FORMULA</div>
+      <div class="math-block reveal">
+        <span class="comment">// Core fuel burn equation</span><br>
+        <span class="eq">Fuel</span> = <span class="var">BaseFuelRate</span> × <span class="var">Distance</span> × <span
+          class="var">WeightFactor</span> × <span class="var">WindFactor</span> × <span
+          class="var">AltitudeFactor</span><br><br>
+        <span class="comment">// Weight factor — ratio of actual to standard takeoff weight</span><br>
+        <span class="var">WeightFactor</span> = ActualWeight / StandardWeight<br><br>
+        <span class="comment">// Wind factor — headwind increases burn, tailwind reduces it</span><br>
+        <span class="var">WindFactor</span> = 1 + (HeadwindSpeed / CruiseSpeed)<br><br>
+        <span class="comment">// Altitude factor — penalty for sub-optimal altitude</span><br>
+        <span class="var">AltitudeFactor</span> = 1 + |CruiseAlt − OptimalAlt| / OptimalAlt × 0.15<br><br>
+        <span class="comment">// Efficiency score — normalized 0–100</span><br>
+        <span class="var">EfficiencyScore</span> = 100 × (1 / WindFactor) × (1 / WeightFactor) × (1 / AltitudeFactor)
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:20px; line-height:1.8;" class="reveal">
+        BaseFuelRate per aircraft type (liters/km): A320 → 3.50 · B737 → 3.30 · B777 → 7.80 · ATR72 → 1.20 · C172 → 0.15
+        &nbsp;|&nbsp; StandardWeight: A320 → 77,000kg · B737 → 79,000kg · B777 → 299,000kg · ATR72 → 22,800kg · C172 →
+        1,157kg &nbsp;|&nbsp; OptimalAlt: A320/B737 → 35,000ft · B777 → 37,000ft · ATR72 → 25,000ft · C172 → 8,500ft
+      </p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="cta">
+    <div class="cta-inner">
+      <div class="cta-left reveal">
+        <div class="eyebrow" style="margin-bottom:12px;"><span class="eyebrow-accent">12</span> — Get Started</div>
+        <div class="cta-h">READY TO<br>OPTIMIZE?</div>
+        <p class="cta-sub">Configure your flight parameters above and get instant fuel analysis with cost impact and
+          optimization recommendations.</p>
+      </div>
+      <div class="cta-right reveal rd2">
+        <a href="#calculator" class="btn-primary">Run Analysis</a>
+        <a href="#dashboard" class="btn-ghost">View Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="footer-logo">AERO<span>FUEL</span></div>
+      <div class="footer-sub">Aircraft Fuel Efficiency Optimization System. FAST-NUCES Islamabad, Department of Data
+        Science.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <a href="#features" class="footer-link">Features</a>
+      <a href="#how" class="footer-link">How It Works</a>
+      <a href="#calculator" class="footer-link">Calculator</a>
+      <a href="#dashboard" class="footer-link">Dashboard</a>
+      <a href="#model" class="footer-link">Math Model</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Project Team</div>
+      <span class="footer-link">Muhammad Ahmad · 24I-2548</span>
+      <span class="footer-link">Syeda Khadija Zaidi · 24I-6506</span>
+      <div style="margin-top:16px;">
+        <div class="footer-col-title">Course</div>
+        <span class="footer-link" style="font-size:12px;">Fundamentals of Software Engineering</span>
+      </div>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span class="footer-bottom-text">© 2025 AeroFuel Optimizer · FAST-NUCES Islamabad</span>
+    <span class="footer-bottom-text">Built with mathematical modeling & data-driven optimization</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

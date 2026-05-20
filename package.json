@@ -1,0 +1,15 @@
+{
+  "name": "aerofuel-optimizer",
+  "version": "1.0.0",
+  "description": "AeroFuel Optimizer - Full Stack Aircraft Fuel Efficiency System",
+  "scripts": {
+    "setup": "npm run setup:node && npm run setup:python",
+    "setup:node": "cd backend/node && npm install",
+    "setup:python": "cd backend/python && pip install -r requirements.txt",
+    "start": "npm run start:all",
+    "start:all": "npm run start:python & npm run start:node",
+    "start:node": "cd backend/node && npm start",
+    "start:python": "cd backend/python && python calc_engine.py",
+    "dev": "cd backend/node && npm run dev"
+  }
+}

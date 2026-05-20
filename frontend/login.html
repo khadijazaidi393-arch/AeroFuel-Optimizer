@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroFuel — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:       #050505;
+      --black2:      #0e0e0e;
+      --black3:      #161616;
+      --white:       #f5f3ee;
+      --muted:       rgba(245,243,238,0.45);
+      --very-muted:  rgba(245,243,238,0.18);
+      --border:      rgba(245,243,238,0.1);
+      --accent:      #e8f032;
+      --accent-dim:  rgba(232,240,50,0.10);
+      --danger:      #ff4b36;
+      --success:     #36ff8c;
+      --font-display:'Bebas Neue', sans-serif;
+      --font-body:   'DM Sans', sans-serif;
+      --font-mono:   'DM Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--black); color: var(--white); font-family: var(--font-body); overflow: hidden; }
+    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .grid-overlay { position: fixed; inset: 0; z-index: 1; pointer-events: none; background-image: linear-gradient(rgba(245,243,238,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(245,243,238,0.025) 1px, transparent 1px); background-size: 80px 80px; }
+    .page { position: relative; z-index: 10; display: grid; grid-template-columns: 1fr 480px 1fr; grid-template-rows: 1fr; height: 100vh; align-items: center; }
+    .left-panel { padding: 60px 48px; display: flex; flex-direction: column; justify-content: space-between; height: 100%; animation: panelIn 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+    @keyframes panelIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+    .brand-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .brand-eyebrow::before { content: ''; display: block; width: 28px; height: 0.5px; background: var(--accent); }
+    .brand-title { font-family: var(--font-display); font-size: clamp(56px, 6vw, 88px); letter-spacing: 0.06em; line-height: 0.92; color: var(--white); margin-bottom: 24px; }
+    .brand-title em { color: var(--accent); font-style: normal; }
+    .brand-desc { font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 320px; font-weight: 300; }
+    .stat-row { display: flex; gap: 20px; margin-top: 48px; }
+    .stat-pill { display: flex; flex-direction: column; gap: 4px; }
+    .stat-pill-val { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.06em; color: var(--accent); line-height: 1; }
+    .stat-pill-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--very-muted); }
+    .stat-divider { width: 0.5px; background: var(--border); margin: 4px 0; }
+    .left-footer { font-family: var(--font-mono); font-size: 10px; color: var(--very-muted); letter-spacing: 0.08em; display: flex; align-items: center; gap: 8px; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+    .login-card { background: var(--black2); border: 0.5px solid var(--border); border-radius: 6px; padding: 52px 48px 48px; position: relative; overflow: hidden; animation: cardIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.15s both; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .login-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1.5px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+    .card-header { margin-bottom: 36px; }
+    .card-eyebrow { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .card-title { font-family: var(--font-display); font-size: 36px; letter-spacing: 0.06em; color: var(--white); line-height: 1; margin-bottom: 8px; }
+    .card-sub { font-size: 12px; color: var(--muted); font-weight: 300; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .form-label a { color: var(--accent); text-decoration: none; font-size: 9px; letter-spacing: 0.12em; opacity: 0.8; }
+    .input-wrap { position: relative; }
+    .input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--very-muted); font-size: 13px; pointer-events: none; display: flex; align-items: center; }
+    .form-input { width: 100%; background: var(--black3); border: 0.5px solid var(--border); border-radius: 3px; padding: 13px 14px 13px 40px; color: var(--white); font-family: var(--font-mono); font-size: 13px; outline: none; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; -webkit-appearance: none; }
+    .form-input::placeholder { color: var(--very-muted); font-size: 12px; }
+    .form-input:focus { border-color: rgba(232,240,50,0.6); background: rgba(232,240,50,0.03); box-shadow: 0 0 0 3px rgba(232,240,50,0.06); }
+    .input-wrap:focus-within .input-icon { color: var(--accent); }
+    .pw-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--very-muted); font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.06em; padding: 4px 6px; border-radius: 2px; transition: color 0.2s, background 0.2s; }
+    .pw-toggle:hover { color: var(--accent); background: var(--accent-dim); }
+    .options-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .checkbox-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .checkbox-wrap input[type="checkbox"] { appearance: none; width: 16px; height: 16px; border: 0.5px solid var(--border); border-radius: 2px; background: var(--black3); cursor: pointer; position: relative; flex-shrink: 0; }
+    .checkbox-wrap input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+    .checkbox-wrap input[type="checkbox"]:checked::after { content: ''; position: absolute; top: 2px; left: 5px; width: 4px; height: 8px; border: 1.5px solid #050505; border-top: none; border-left: none; transform: rotate(45deg); }
+    .checkbox-label { font-size: 12px; color: var(--muted); user-select: none; }
+    .btn-submit { width: 100%; background: var(--accent); color: var(--black); font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 15px 24px; border: none; border-radius: 3px; cursor: pointer; position: relative; overflow: hidden; transition: opacity 0.2s, transform 0.15s; margin-bottom: 20px; }
+    .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit.loading { pointer-events: none; opacity: 0.7; }
+    .btn-submit.loading .btn-text { opacity: 0; }
+    .btn-submit.loading .btn-loader { display: flex; }
+    .btn-text { transition: opacity 0.2s; }
+    .btn-loader { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; gap: 5px; }
+    .btn-loader span { width: 4px; height: 4px; background: var(--black); border-radius: 50%; animation: btnDot 0.7s ease-in-out infinite; }
+    .btn-loader span:nth-child(2) { animation-delay: 0.12s; }
+    .btn-loader span:nth-child(3) { animation-delay: 0.24s; }
+    @keyframes btnDot { 0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+    .divider { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .divider-line { flex: 1; height: 0.5px; background: var(--border); }
+    .divider-text { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--very-muted); }
+    .btn-sso { width: 100%; background: transparent; border: 0.5px solid var(--border); border-radius: 3px; padding: 12px 16px; color: var(--white); font-family: var(--font-body); font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: border-color 0.2s, background 0.2s; margin-bottom: 10px; }
+    .btn-sso:hover { border-color: rgba(245,243,238,0.25); background: rgba(245,243,238,0.04); }
+    .btn-sso-icon { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .card-footer { margin-top: 24px; text-align: center; font-size: 12px; color: var(--muted); }
+    .card-footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .form-error { font-family: var(--font-mono); font-size: 10px; color: var(--danger); letter-spacing: 0.06em; margin-top: 8px; display: none; align-items: center; gap: 6px; }
+    .form-error.visible { display: flex; }
+    .success-overlay { position: absolute; inset: 0; background: var(--black2); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; z-index: 20; }
+    .success-overlay.visible { opacity: 1; pointer-events: all; }
+    .success-icon { width: 52px; height: 52px; border-radius: 50%; background: rgba(54,255,140,0.12); border: 0.5px solid rgba(54,255,140,0.4); display: flex; align-items: center; justify-content: center; font-size: 22px; animation: successPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.1s both; }
+    @keyframes successPop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .success-title { font-family: var(--font-display); font-size: 28px; letter-spacing: 0.1em; color: var(--success); }
+    .success-sub { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+    .success-bar { width: 180px; height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; margin-top: 8px; }
+    .success-bar-fill { height: 100%; background: var(--success); width: 0%; transition: width 2s linear; }
+    .right-panel { padding: 60px 48px; display: flex; flex-direction: column; justify-content: center; height: 100%; animation: panelIn2 0.9s cubic-bezier(0.16,1,0.3,1) 0.25s both; }
+    @keyframes panelIn2 { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    .right-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--very-muted); margin-bottom: 20px; }
+    .flight-strip { background: var(--black3); border: 0.5px solid var(--border); border-radius: 4px; padding: 16px 18px; margin-bottom: 10px; position: relative; overflow: hidden; cursor: default; transition: border-color 0.2s; }
+    .flight-strip:hover { border-color: rgba(245,243,238,0.2); }
+    .flight-strip::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; }
+    .flight-strip.success::before { background: var(--success); }
+    .flight-strip.avg::before { background: var(--accent); }
+    .flight-strip.danger::before { background: var(--danger); }
+    .strip-route { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .strip-code { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.08em; color: var(--white); line-height: 1; }
+    .strip-arrow { color: var(--very-muted); font-size: 11px; }
+    .strip-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; color: var(--very-muted); }
+    .strip-score { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-family: var(--font-display); font-size: 26px; letter-spacing: 0.06em; }
+    .strip-score.good { color: var(--success); }
+    .strip-score.avg { color: var(--accent); }
+    .strip-score.poor { color: var(--danger); }
+    .mini-chart-card { background: var(--black3); border: 0.5px solid var(--border); border-radius: 4px; padding: 16px 18px; margin-top: 10px; }
+    .mini-chart-title { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--very-muted); margin-bottom: 12px; }
+    .mini-bars { display: flex; align-items: flex-end; gap: 4px; height: 48px; }
+    .mini-bar { flex: 1; border-radius: 1px 1px 0 0; transition: background 0.2s; animation: barGrow 1s cubic-bezier(0.16,1,0.3,1) both; }
+    .mini-bar:hover { background: rgba(232,240,50,0.5); }
+    @keyframes barGrow { from { transform: scaleY(0); transform-origin: bottom; } to { transform: scaleY(1); transform-origin: bottom; } }
+    .version-tag { position: fixed; bottom: 20px; right: 24px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; color: var(--very-muted); z-index: 20; }
+    @media (max-width: 1100px) { .page { grid-template-columns: 1fr; } .left-panel, .right-panel { display: none; } .login-card { max-width: 480px; margin: 0 auto; width: 100%; } }
+  </style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="grid-overlay"></div>
+
+<div class="page">
+  <div class="left-panel">
+    <div class="brand-block">
+      <div class="brand-eyebrow">Flight Operations System</div>
+      <div class="brand-title">AERO<br><em>FUEL</em></div>
+      <p class="brand-desc">Precision fuel planning, real-time efficiency analysis, and in-flight diversion intelligence — built for flight operations professionals.</p>
+      <div class="stat-row">
+        <div class="stat-pill">
+          <div class="stat-pill-val">8</div>
+          <div class="stat-pill-label">Aircraft Types</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <div class="stat-pill-val">140+</div>
+          <div class="stat-pill-label">Airports</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-pill">
+          <div class="stat-pill-val">9</div>
+          <div class="stat-pill-label">Modules</div>
+        </div>
+      </div>
+    </div>
+    <div class="left-footer">
+      <div class="status-dot"></div>
+      Systems operational — v3.0.0
+    </div>
+  </div>
+
+  <div class="login-card" id="login-card">
+    <div class="success-overlay" id="success-overlay">
+      <div class="success-icon">✓</div>
+      <div class="success-title">ACCESS GRANTED</div>
+      <div class="success-sub">Redirecting to dashboard...</div>
+      <div class="success-bar"><div class="success-bar-fill" id="success-bar-fill"></div></div>
+    </div>
+
+    <div class="card-header">
+      <div class="card-eyebrow">Secure Access</div>
+      <div class="card-title">SIGN IN</div>
+      <div class="card-sub">Enter your credentials to access the flight ops system</div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">Email Address</div>
+      <div class="input-wrap">
+        <span class="input-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        </span>
+        <input type="email" id="email" class="form-input" placeholder="pilot@airline.com" autocomplete="email">
+      </div>
+      <div class="form-error" id="email-error">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Invalid email address
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="form-label">
+        Password
+        <a href="#" onclick="showForgot(event)">Forgot password?</a>
+      </div>
+      <div class="input-wrap">
+        <span class="input-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
+        <input type="password" id="password" class="form-input" placeholder="Enter password" autocomplete="current-password">
+        <button class="pw-toggle" id="pw-toggle" onclick="togglePassword()" tabindex="-1">SHOW</button>
+      </div>
+      <div class="form-error" id="pw-error">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Invalid credentials. Check your password.
+      </div>
+    </div>
+
+    <div class="options-row">
+      <label class="checkbox-wrap">
+        <input type="checkbox" id="remember-me" checked>
+        <span class="checkbox-label">Keep me signed in</span>
+      </label>
+    </div>
+
+    <button class="btn-submit" id="btn-submit" onclick="handleLogin()">
+      <span class="btn-text">Access System →</span>
+      <span class="btn-loader"><span></span><span></span><span></span></span>
+    </button>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-text">or continue with</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <button class="btn-sso" onclick="handleSSO('Microsoft')">
+      <span class="btn-sso-icon"><svg width="16" height="16" viewBox="0 0 24 24"><rect x="1" y="1" width="10" height="10" fill="#f25022"/><rect x="13" y="1" width="10" height="10" fill="#7fba00"/><rect x="1" y="13" width="10" height="10" fill="#00a4ef"/><rect x="13" y="13" width="10" height="10" fill="#ffb900"/></svg></span>
+      Continue with Microsoft
+    </button>
+    <button class="btn-sso" onclick="handleSSO('Google')">
+      <span class="btn-sso-icon"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg></span>
+      Continue with Google
+    </button>
+
+    <div class="card-footer">
+      New to AeroFuel? <a href="#">Request access →</a>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="right-label">Recent Runs — Preview</div>
+    <div class="flight-strip success">
+      <div class="strip-route">
+        <span class="strip-code">ISB</span>
+        <span class="strip-arrow">→</span>
+        <span class="strip-code">DXB</span>
+      </div>
+      <div class="strip-meta">
+        <span>A320 · 2,205 km</span>
+        <span>18,420 L · $13,262</span>
+      </div>
+      <div class="strip-score good">82</div>
+    </div>
+    <div class="flight-strip avg">
+      <div class="strip-route">
+        <span class="strip-code">LHE</span>
+        <span class="strip-arrow">→</span>
+        <span class="strip-code">LHR</span>
+      </div>
+      <div class="strip-meta">
+        <span>B777 · 6,810 km</span>
+        <span>58,940 L · $40,077</span>
+      </div>
+      <div class="strip-score avg">61</div>
+    </div>
+    <div class="flight-strip danger">
+      <div class="strip-route">
+        <span class="strip-code">KHI</span>
+        <span class="strip-arrow">→</span>
+        <span class="strip-code">DOH</span>
+      </div>
+      <div class="strip-meta">
+        <span>B737 · 1,663 km</span>
+        <span>14,810 L · $10,663</span>
+      </div>
+      <div class="strip-score poor">44</div>
+    </div>
+    <div class="mini-chart-card">
+      <div class="mini-chart-title">Efficiency trend — last 8 runs</div>
+      <div class="mini-bars" id="mini-bars"></div>
+    </div>
+  </div>
+</div>
+
+<div class="version-tag">AEROFUEL v3.0 · FLIGHT OPS</div>
+
+<script>
+  if (localStorage.getItem('aerofuel_logged_in') === 'true') { window.location.href = 'index.html'; }
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize); resize();
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(init) { this.x = Math.random() * W; this.y = init ? Math.random() * H : H + 10; this.vx = (Math.random() - 0.5) * 0.3; this.vy = -Math.random() * 0.4 - 0.1; this.alpha = Math.random() * 0.4 + 0.05; this.r = Math.random() * 1.2 + 0.3; }
+    update() { this.x += this.vx; this.y += this.vy; if (this.y < -10) this.reset(false); }
+    draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(232,240,50,${this.alpha})`; ctx.fill(); }
+  }
+  const routeLines = [
+    { x1: 0.0, y1: 0.2, x2: 1.0, y2: 0.6, prog: 0, speed: 0.0007 },
+    { x1: 0.1, y1: 0.8, x2: 0.9, y2: 0.3, prog: 0.4, speed: 0.0005 },
+    { x1: 0.0, y1: 0.5, x2: 1.0, y2: 0.15, prog: 0.7, speed: 0.0006 },
+  ];
+  for (let i = 0; i < 60; i++) particles.push(new Particle());
+  function animateBg() { ctx.clearRect(0, 0, W, H); particles.forEach(p => { p.update(); p.draw(); }); routeLines.forEach(l => { l.prog = (l.prog + l.speed) % 1; const sx = l.x1 * W, sy = l.y1 * H; const ex = l.x2 * W, ey = l.y2 * H; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.strokeStyle = 'rgba(232,240,50,0.04)'; ctx.lineWidth = 0.5; ctx.stroke(); const px = sx + (ex - sx) * l.prog; const py = sy + (ey - sy) * l.prog; ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(232,240,50,0.75)'; ctx.fill(); const t0 = Math.max(0, l.prog - 0.06); const tx0 = sx + (ex - sx) * t0, ty0 = sy + (ey - sy) * t0; const grad = ctx.createLinearGradient(tx0, ty0, px, py); grad.addColorStop(0, 'rgba(232,240,50,0)'); grad.addColorStop(1, 'rgba(232,240,50,0.4)'); ctx.beginPath(); ctx.moveTo(tx0, ty0); ctx.lineTo(px, py); ctx.strokeStyle = grad; ctx.lineWidth = 1.5; ctx.stroke(); }); requestAnimationFrame(animateBg); }
+  animateBg();
+  const scores = [72, 58, 81, 44, 76, 65, 82, 61];
+  const barsEl = document.getElementById('mini-bars');
+  const maxScore = Math.max(...scores);
+  scores.forEach((s, i) => { const bar = document.createElement('div'); bar.className = 'mini-bar'; bar.style.height = (s / maxScore * 100) + '%'; bar.style.animationDelay = (i * 0.07) + 's'; bar.style.background = s >= 70 ? 'rgba(54,255,140,0.5)' : s >= 45 ? 'rgba(232,240,50,0.4)' : 'rgba(255,75,54,0.5)'; barsEl.appendChild(bar); });
+  function togglePassword() { const pw = document.getElementById('password'); const btn = document.getElementById('pw-toggle'); if (pw.type === 'password') { pw.type = 'text'; btn.textContent = 'HIDE'; } else { pw.type = 'password'; btn.textContent = 'SHOW'; } }
+  function showForgot(e) { e.preventDefault(); const email = document.getElementById('email').value.trim(); if (!email) { document.getElementById('email').focus(); flashError('email-error', 'Enter your email first to reset password'); return; } alert(`Password reset instructions sent to ${email}`); }
+  function flashError(id, msg) { const el = document.getElementById(id); if (msg) el.querySelector('svg').nextSibling.textContent = ' ' + msg; el.classList.add('visible'); setTimeout(() => el.classList.remove('visible'), 4000); }
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
+  function handleLogin() { const email = document.getElementById('email').value.trim(); const password = document.getElementById('password').value; const btn = document.getElementById('btn-submit'); document.getElementById('email-error').classList.remove('visible'); document.getElementById('pw-error').classList.remove('visible'); const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; if (!email || !emailRe.test(email)) { flashError('email-error', 'Please enter a valid email address'); document.getElementById('email').focus(); return; } if (!password || password.length < 1) { flashError('pw-error', 'Password is required'); document.getElementById('password').focus(); return; } btn.classList.add('loading'); setTimeout(() => { btn.classList.remove('loading'); if (password.length >= 4) { showSuccess(); } else { flashError('pw-error', 'Invalid credentials. Check your password.'); } }, 1600); }
+  function showSuccess() { const overlay = document.getElementById('success-overlay'); const bar = document.getElementById('success-bar-fill'); overlay.classList.add('visible'); setTimeout(() => { bar.style.width = '100%'; }, 100); setTimeout(() => { localStorage.setItem('aerofuel_logged_in', 'true'); const email = document.getElementById('email').value; localStorage.setItem('aerofuel_user', email); window.location.href = 'index.html'; }, 2300); }
+  function handleSSO(provider) { const btn = document.querySelector('.btn-submit'); btn.classList.add('loading'); setTimeout(() => { btn.classList.remove('loading'); localStorage.setItem('aerofuel_logged_in', 'true'); localStorage.setItem('aerofuel_user', provider + '_sso_user'); window.location.href = 'index.html'; }, 1000); }
+  document.querySelectorAll('.form-input').forEach(input => { input.addEventListener('input', () => { const errorId = input.id === 'email' ? 'email-error' : 'pw-error'; document.getElementById(errorId).classList.remove('visible'); }); });
+</script>
+</body>
+</html>
